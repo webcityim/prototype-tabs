@@ -42,9 +42,17 @@
               input $ {} (:value draft) (:placeholder |https://...)
                 :style $ merge ui/input $ {} (:width |80%) (:margin-bottom 12)
                 :on-input $ fn (e d!)
+                  hint-fn $ Fn respo.schema/RespoEvent
+                    Fn schema/Action (-> Unit) (:features :io :state)
+                    -> Unit
+                    :features :io :state
                   d! $ schema/Action :set-draft $ event-value e
               button $ {} (:inner-text |Open) (:style ui/button)
                 :on-click $ fn (e d!)
+                  hint-fn $ Fn respo.schema/RespoEvent
+                    Fn schema/Action (-> Unit) (:features :io :state)
+                    -> Unit
+                    :features :io :state
                   d! $ schema/Action :add-tab draft
           :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
@@ -60,6 +68,10 @@
                 span $ {} (:inner-text |x)
                   :style $ {} (:cursor :pointer) (:color :red)
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn schema/Action (-> Unit) (:features :io :state)
+                      -> Unit
+                      :features :io :state
                     d! $ schema/Action :close-tab url
               comp-frame url
           :examples $ []
